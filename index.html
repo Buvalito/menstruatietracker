@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fbe6ec">
+<meta name="theme-color" content="#ff3670">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -11,16 +11,16 @@
 <meta name="color-scheme" content="light">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Cyclus">
-<title>Cyclus</title>
+<meta name="apple-mobile-web-app-title" content="Eve">
+<title>Eve</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --bg:#ffffff;--fg:#2d2327;--muted:#6f6168;--plum:#8a5a72;--line:#f1e7ea;
-  --rose:#db6285;--rose-dark:#c04d70;--blush:#fbeff2;--blush2:#f6dde4;--ovu:#8a7ad6;
+  --bg:#ffffff;--fg:#2b1d23;--muted:#7a626c;--plum:#9c3a5c;--line:#fbe8ee;
+  --rose:#ff3670;--rose-dark:#e01455;--blush:#fff0f4;--blush2:#ffdce6;--ovu:#7b61ff;
   --head:"Bricolage Grotesque","Inter",system-ui,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:light;box-sizing:border-box;
@@ -43,6 +43,15 @@ h2{font-size:clamp(1.5rem,7vw,2rem);line-height:1.1}
 #setup h2{margin-top:1.5rem}
 
 .head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.25rem 0 1rem}
+#mbtn{display:inline-flex;align-items:center;gap:.35rem;max-width:100%;min-width:0;border:0;background:none;padding:.35rem .5rem .35rem 0;margin:0;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;border-radius:.75rem}
+#mbtn span{overflow:hidden;text-overflow:ellipsis}
+#mbtn svg{flex:none;color:var(--rose)}
+#mbtn:active{background:var(--blush)}
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:.25rem}
+.mo{border:0;background:var(--blush);border-radius:999px;min-height:3rem;font-weight:500;text-transform:capitalize;transition:background .15s}
+.mo:active{background:var(--blush2)}
+.mo.t{box-shadow:inset 0 0 0 1.5px var(--plum);font-weight:700}
+.mo.s{background:var(--rose);color:#fff;font-weight:600}
 .nav{display:flex;gap:.375rem}
 .nav button{background:var(--blush);border:0;border-radius:999px;height:2.5rem;padding:0 .9rem;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:clamp(.82rem,3.8vw,.95rem);white-space:nowrap;transition:background .15s}
 .nav button:active{background:var(--blush2)}
@@ -80,7 +89,7 @@ h2{font-size:clamp(1.5rem,7vw,2rem);line-height:1.1}
 .btn:active{background:var(--blush2)}
 .btn.main{background:var(--rose);color:#fff}
 .btn.main:active{background:var(--rose-dark)}
-.btn.main:disabled{background:#f3e8ec;color:#8f7f87;cursor:default}
+.btn.main:disabled{background:#fde8ee;color:#a88793;cursor:default}
 #started{flex:1.8}
 
 .sub{margin:.4rem 0 0;color:var(--muted)}
@@ -89,7 +98,7 @@ h2{font-size:clamp(1.5rem,7vw,2rem);line-height:1.1}
 .row{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .row .t{font-weight:600}
 .row small{display:block;color:var(--muted);font-size:.85rem;font-weight:400;line-height:1.35}
-.switch{flex:none;width:3rem;height:1.75rem;border-radius:999px;border:0;background:#e6d8dd;position:relative;padding:0;transition:background .15s}
+.switch{flex:none;width:3rem;height:1.75rem;border-radius:999px;border:0;background:#f1dbe3;position:relative;padding:0;transition:background .15s}
 .switch::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.35rem;height:1.35rem;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
 .switch[aria-checked="true"]{background:var(--rose)}
 .switch[aria-checked="true"]::after{transform:translateX(1.25rem)}
@@ -101,20 +110,20 @@ form{flex:1;display:flex;flex-direction:column;gap:1.15rem;margin-top:1.25rem}
 .f{display:grid;gap:.45rem;font-weight:600}
 .f small{color:var(--muted);font-weight:400;font-size:.85rem;line-height:1.35}
 input,.field{width:100%;min-height:3.25rem;padding:0 1rem;border:1.5px solid var(--line);border-radius:1rem;background:#fff;font-size:max(16px,1rem);font-weight:500;-webkit-appearance:none;appearance:none}
-input::placeholder{color:#a39299;font-weight:400}
+input::placeholder{color:#b49aa5;font-weight:400}
 input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
 .field{display:flex;align-items:center;justify-content:space-between;text-align:left}
-.field .ph{color:#a39299;font-weight:400}
+.field .ph{color:#b49aa5;font-weight:400}
 .field svg{color:var(--muted);flex:none}
 .err{color:var(--rose-dark);min-height:1.2em;margin:0;font-size:.9rem}
 
-#scrim{position:fixed;inset:0;background:rgba(45,35,39,.35);z-index:20}
-#sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:30rem;background:#fff;border-radius:1.5rem 1.5rem 0 0;
-  padding:1rem 1rem calc(1.25rem + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(45,35,39,.15);z-index:21}
-#sheet:not([hidden]){animation:up .22s ease-out}
+#scrim{position:fixed;inset:0;background:rgba(43,29,35,.38);z-index:20}
+.sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:30rem;background:#fff;border-radius:1.5rem 1.5rem 0 0;
+  padding:1rem 1rem calc(1.25rem + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(43,29,35,.16);z-index:21}
+.sheet:not([hidden]){animation:up .22s ease-out}
 .pk .d.s{background:var(--rose);color:#fff;font-weight:600}
 @keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){#sheet:not([hidden]){animation:none}}
+@media (prefers-reduced-motion:reduce){.sheet:not([hidden]){animation:none}}
 </style>
 </head>
 <body>
@@ -153,7 +162,7 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
 
   <section id="app" hidden>
     <div class="head">
-      <h1 id="title"></h1>
+      <h1><button type="button" id="mbtn" aria-haspopup="dialog" aria-label="Kies maand en jaar"><span id="title"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h1>
       <div class="nav">
         <button id="prev" class="ic" aria-label="Vorige maand"></button>
         <button id="today">Vandaag</button>
@@ -177,7 +186,7 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
 </main>
 
 <div id="scrim" hidden></div>
-<div id="sheet" role="dialog" aria-modal="true" aria-label="Kies een datum" hidden>
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="Kies een datum" hidden>
   <div class="head">
     <h1 id="ptitle"></h1>
     <div class="nav">
@@ -187,6 +196,16 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
   </div>
   <div class="grid" id="pdows"></div>
   <div class="grid pk" id="pdays"></div>
+</div>
+<div id="msheet" class="sheet" role="dialog" aria-modal="true" aria-label="Kies maand en jaar" hidden>
+  <div class="head">
+    <h1 id="myear"></h1>
+    <div class="nav">
+      <button id="myprev" class="ic" aria-label="Vorig jaar"></button>
+      <button id="mynext" class="ic" aria-label="Volgend jaar"></button>
+    </div>
+  </div>
+  <div class="months" id="mgrid"></div>
 </div>
 
 <script>
@@ -198,7 +217,7 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
   var DOWS=["zo","ma","di","wo","do","vr","za"];
   var ICL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
   var ICR='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';
-  var state=null,sel=null,lastVal="",pv=null,autoVal=false,armT=null;
+  var state=null,sel=null,lastVal="",pv=null,mv=0,autoVal=false,armT=null;
   var view=new Date();view=new Date(view.getFullYear(),view.getMonth(),1,12);
 
   function $(id){return document.getElementById(id)}
@@ -226,7 +245,7 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
   function gap(){return Math.max(state.dur,cyc()-7)}
   function setAuto(v){autoVal=v;$("auto").setAttribute("aria-checked",v?"true":"false")}
   function disarm(){clearTimeout(armT);var w=$("wipe");w.textContent="Wis mijn cyclus";w.setAttribute("data-armed","")}
-  function closeSheets(){$("scrim").hidden=true;$("sheet").hidden=true}
+  function closeSheets(){$("scrim").hidden=true;$("sheet").hidden=true;$("msheet").hidden=true}
   function conflicts(day){return state.starts.filter(function(s){return s!==day&&Math.abs(diff(parse(s),parse(day)))<gap()})}
   function clean(){
     var out=[];
@@ -245,7 +264,7 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
       O[iso(add(d,cy-14))]=1;
     });
     var last=parse(all[all.length-1]);
-    for(var k=1;k<=24;k++){
+    for(var k=1;k<=80;k++){
       var s=add(last,k*cy);predStarts.push(s);
       for(var i=0;i<state.dur;i++)F[iso(add(s,i))]=1;
       O[iso(add(s,cy-14))]=1;
@@ -256,13 +275,13 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
   function updateAction(){
     var b=$("started"),h=$("hint");
     b.textContent="Markeer menstruatie";
-    if(!sel){b.disabled=true;h.textContent="Tik op een dag om je menstruatie te markeren.";return}
+    if(!sel){b.disabled=true;h.textContent="Tik op een dag om je menstruatie te markeren";return}
     var d=parse(sel);
     if(diff(now(),d)>0){b.disabled=true;h.textContent="Kies een dag tot en met vandaag.";return}
     b.disabled=false;
     var cf=conflicts(sel);
-    if(state.starts.indexOf(sel)>=0){b.textContent="Verwijder menstruatie";h.textContent="Verwijdert de menstruatie van "+fmt(d)+"."}
-    else if(cf.length){b.textContent="Markeer menstruatie";h.textContent="Verplaatst je menstruatie van "+fmt(parse(cf[0]))+" naar "+fmt(d)+"."}
+    if(state.starts.indexOf(sel)>=0){b.textContent="Verwijder menstruatie";h.textContent="Verwijdert de menstruatie van "+fmt(d)}
+    else if(cf.length){b.textContent="Markeer menstruatie";h.textContent="Verplaatst je menstruatie van "+fmt(parse(cf[0]))+" naar "+fmt(d)}
     else h.textContent="Je menstruatie begint op "+fmt(d)+".";
   }
 
@@ -321,7 +340,7 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
     setLast(has?state.starts[state.starts.length-1]:"");
     $("cancel").hidden=!has;
     $("stitle").textContent="Mijn cyclus";
-    $("ssub").textContent="Stel je cyclus in. Je kunt dit altijd wijzigen.";
+    $("ssub").textContent="Stel je cyclus in. Je kunt dit op elk moment wijzigen.";
     setAuto(!!(has&&state.auto));
     $("autoRow").hidden=!(has&&state.starts.length>=2);
     $("dataRow").hidden=!has;
@@ -363,6 +382,39 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
     var b=e.target.closest("[data-iso]");
     if(!b||b.disabled)return;
     setLast(b.getAttribute("data-iso"));closePicker();
+  });
+
+  /* maandkiezer */
+  function yearBounds(){
+    var cy=now().getFullYear(),lo=cy;
+    if(state&&state.starts&&state.starts.length)lo=Math.min(lo,parse(state.starts.slice().sort()[0]).getFullYear());
+    return [lo,cy+5];
+  }
+  function renderMonths(){
+    var b=yearBounds(),t=now(),h="";
+    $("myear").textContent=mv;
+    $("myprev").disabled=mv<=b[0];
+    $("mynext").disabled=mv>=b[1];
+    for(var m=0;m<12;m++){
+      var cl="mo";
+      if(mv===t.getFullYear()&&m===t.getMonth())cl+=" t";
+      if(mv===view.getFullYear()&&m===view.getMonth())cl+=" s";
+      h+='<button type="button" class="'+cl+'" data-m="'+m+'">'+MONTHS[m]+'</button>';
+    }
+    $("mgrid").innerHTML=h;
+  }
+  function openMonths(){
+    mv=view.getFullYear();renderMonths();
+    $("scrim").hidden=false;$("msheet").hidden=false;
+  }
+  $("mbtn").addEventListener("click",openMonths);
+  $("myprev").addEventListener("click",function(){mv--;renderMonths()});
+  $("mynext").addEventListener("click",function(){mv++;renderMonths()});
+  $("mgrid").addEventListener("click",function(e){
+    var b=e.target.closest("[data-m]");
+    if(!b)return;
+    view=new Date(mv,+b.getAttribute("data-m"),1,12);
+    closeSheets();renderCal();$("mbtn").focus();
   });
 
   /* formulier */
@@ -421,8 +473,8 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
     save();sel=null;renderCal();
   });
 
-  ["prev","pprev"].forEach(function(id){$(id).innerHTML=ICL});
-  ["next","pnext"].forEach(function(id){$(id).innerHTML=ICR});
+  ["prev","pprev","myprev"].forEach(function(id){$(id).innerHTML=ICL});
+  ["next","pnext","mynext"].forEach(function(id){$(id).innerHTML=ICR});
   var dh=DOW.map(function(d){return '<div class="dow">'+d+'</div>'}).join("");
   $("dows").innerHTML=dh;$("pdows").innerHTML=dh;
 
