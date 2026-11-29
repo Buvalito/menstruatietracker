@@ -95,6 +95,7 @@ h2{font-size:clamp(1.5rem,7vw,2rem);line-height:1.1}
 
 .sub{margin:.4rem 0 0;color:var(--muted)}
 #hint{margin:auto 0 0;padding-top:1rem;text-align:center;color:var(--muted);font-size:.88rem;min-height:3.1em}
+#app{touch-action:pan-y}
 #app .actions{margin-top:0;padding-top:.5rem}
 .row{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .row .t{font-weight:600}
@@ -123,8 +124,12 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
   padding:1rem 1rem calc(1.25rem + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(43,29,35,.16);z-index:21}
 .sheet:not([hidden]){animation:up .22s ease-out}
 .pk .d.s{background:var(--rose);color:#fff;font-weight:600}
+#days.sl{animation:inr .2s ease-out}
+#days.sr{animation:inl .2s ease-out}
+@keyframes inr{from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}
+@keyframes inl{from{transform:translateX(-28px);opacity:0}to{transform:none;opacity:1}}
 @keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.sheet:not([hidden]){animation:none}}
+@media (prefers-reduced-motion:reduce){.sheet:not([hidden]),#days.sl,#days.sr{animation:none}}
 </style>
 </head>
 <body>
@@ -454,8 +459,25 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
   });
 
   /* hoofdkalender */
-  $("prev").addEventListener("click",function(){view=new Date(view.getFullYear(),view.getMonth()-1,1,12);renderCal()});
-  $("next").addEventListener("click",function(){if(view>=maxMonth())return;view=new Date(view.getFullYear(),view.getMonth()+1,1,12);renderCal()});
+  function go(n){
+    if(n>0&&view>=maxMonth())return;
+    view=new Date(view.getFullYear(),view.getMonth()+n,1,12);
+    renderCal();
+    var d=$("days");d.classList.remove("sl","sr");void d.offsetWidth;d.classList.add(n>0?"sl":"sr");
+  }
+  $("prev").addEventListener("click",function(){go(-1)});
+  $("next").addEventListener("click",function(){go(1)});
+  var tx=0,ty=0,tOn=false;
+  $("app").addEventListener("touchstart",function(e){
+    if(e.touches.length!==1){tOn=false;return}
+    tx=e.touches[0].clientX;ty=e.touches[0].clientY;tOn=true;
+  },{passive:true});
+  $("app").addEventListener("touchend",function(e){
+    if(!tOn)return;tOn=false;
+    var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+    if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;
+    go(dx<0?1:-1);
+  },{passive:true});
   $("today").addEventListener("click",function(){view=monthStart(now());renderCal()});
   $("days").addEventListener("click",function(e){
     var b=e.target.closest("[data-iso]");
