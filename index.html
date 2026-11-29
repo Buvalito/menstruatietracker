@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#fbe6ec">
 <meta name="color-scheme" content="light">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -36,6 +36,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manip
 h1,h2{font-family:var(--head);font-weight:700;letter-spacing:-.01em;margin:0}
 h1{font-size:clamp(1rem,4.8vw,1.6rem);text-transform:capitalize;line-height:1.1;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 h2{font-size:clamp(1.5rem,7vw,2rem);line-height:1.1}
+#setup h2{margin-top:1.5rem}
 
 .head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.25rem 0 1rem}
 .nav{display:flex;gap:.375rem}
@@ -92,7 +93,6 @@ h2{font-size:clamp(1.5rem,7vw,2rem);line-height:1.1}
 .data .btn{min-height:2.75rem;font-size:clamp(.82rem,3.6vw,.95rem)}
 #wipe{color:var(--rose-dark)}
 #wipe[data-armed="1"]{background:var(--rose);color:#fff}
-#xtext{width:100%;height:9rem;margin:.75rem 0;padding:.75rem 1rem;border:1.5px solid var(--line);border-radius:1rem;font:500 16px/1.4 ui-monospace,Menlo,Consolas,monospace;resize:none;color:var(--fg);background:#fff}
 form{flex:1;display:flex;flex-direction:column;gap:1.15rem;margin-top:1.25rem}
 .f{display:grid;gap:.45rem;font-weight:600}
 .f small{color:var(--muted);font-weight:400;font-size:.85rem;line-height:1.35}
@@ -105,23 +105,22 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
 .err{color:var(--rose-dark);min-height:1.2em;margin:0;font-size:.9rem}
 
 #scrim{position:fixed;inset:0;background:rgba(45,35,39,.35);z-index:20}
-#sheet,#xsheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:30rem;background:#fff;border-radius:1.5rem 1.5rem 0 0;
-  padding:.5rem 1rem calc(1.25rem + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(45,35,39,.15);z-index:21}
-#sheet:not([hidden]),#xsheet:not([hidden]){animation:up .22s ease-out}
-.grab{width:2.5rem;height:.28rem;border-radius:999px;background:var(--line);margin:0 auto .75rem}
+#sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:30rem;background:#fff;border-radius:1.5rem 1.5rem 0 0;
+  padding:1rem 1rem calc(1.25rem + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(45,35,39,.15);z-index:21}
+#sheet:not([hidden]){animation:up .22s ease-out}
 .pk .d.s{background:var(--rose);color:#fff;font-weight:600}
 @keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){#sheet:not([hidden]),#xsheet:not([hidden]){animation:none}}
+@media (prefers-reduced-motion:reduce){#sheet:not([hidden]){animation:none}}
 </style>
 </head>
 <body>
 <main>
   <section id="setup" hidden>
-    <h2 id="stitle">Cyclus</h2>
-    <p class="sub" id="ssub">Vul drie gegevens in. Meer is niet nodig.</p>
+    <h2 id="stitle">Mijn cyclus</h2>
+    <p class="sub" id="ssub">Stel je cyclus in. Je kunt dit altijd wijzigen.</p>
     <form id="form" novalidate>
       <label class="f">Hoeveel dagen duurt je menstruatie?
-        <input id="dur" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="bijv. 5">
+        <input id="dur" enterkeyhint="done" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="bijv. 5">
       </label>
       <div class="f">Wanneer begon je laatste menstruatie?
         <button type="button" class="field" id="last" aria-haspopup="dialog">
@@ -131,14 +130,13 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
       </div>
       <label class="f">Hoeveel dagen duurt je cyclus?
         <small>Van de eerste dag van de ene menstruatie tot de eerste dag van de volgende.</small>
-        <input id="cycle" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="bijv. 28">
+        <input id="cycle" enterkeyhint="done" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="bijv. 28">
       </label>
       <div class="row" id="autoRow" hidden>
         <div><div class="t">Gemiddelde gebruiken</div><small>Bereken je cyclus uit je gemarkeerde menstruaties.</small></div>
         <button type="button" class="switch" id="auto" role="switch" aria-checked="false" aria-label="Gemiddelde cyclus gebruiken"></button>
       </div>
       <div class="data" id="dataRow" hidden>
-        <button type="button" class="btn" id="export">Exporteer data</button>
         <button type="button" class="btn" id="wipe">Wis mijn cyclus</button>
       </div>
       <p class="err" id="err" role="alert"></p>
@@ -176,7 +174,6 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
 
 <div id="scrim" hidden></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Kies een datum" hidden>
-  <div class="grab"></div>
   <div class="head">
     <h1 id="ptitle"></h1>
     <div class="nav">
@@ -186,17 +183,6 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
   </div>
   <div class="grid" id="pdows"></div>
   <div class="grid pk" id="pdays"></div>
-</div>
-
-<div id="xsheet" role="dialog" aria-modal="true" aria-label="Exporteer je gegevens" hidden>
-  <div class="grab"></div>
-  <h2 style="font-size:1.35rem">Jouw gegevens</h2>
-  <p class="sub">Kopieer deze tekst en bewaar hem ergens veilig.</p>
-  <textarea id="xtext" readonly aria-label="Gegevens"></textarea>
-  <div class="actions" style="padding-top:0">
-    <button type="button" class="btn" id="xclose">Sluiten</button>
-    <button type="button" class="btn main" id="copy">Kopieer</button>
-  </div>
 </div>
 
 <script>
@@ -236,7 +222,7 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
   function gap(){return Math.max(state.dur,cyc()-7)}
   function setAuto(v){autoVal=v;$("auto").setAttribute("aria-checked",v?"true":"false")}
   function disarm(){clearTimeout(armT);var w=$("wipe");w.textContent="Wis mijn cyclus";w.setAttribute("data-armed","")}
-  function closeSheets(){$("scrim").hidden=true;$("sheet").hidden=true;$("xsheet").hidden=true}
+  function closeSheets(){$("scrim").hidden=true;$("sheet").hidden=true}
   function conflicts(day){return state.starts.filter(function(s){return s!==day&&Math.abs(diff(parse(s),parse(day)))<gap()})}
   function clean(){
     var out=[];
@@ -330,8 +316,8 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
     $("cycle").value=state?state.cycle:"";
     setLast(has?state.starts[state.starts.length-1]:"");
     $("cancel").hidden=!has;
-    $("stitle").textContent=state?"Mijn cyclus":"Cyclus";
-    $("ssub").textContent=has?"Stel je cyclus in.":"Vul drie gegevens in. Meer is niet nodig.";
+    $("stitle").textContent="Mijn cyclus";
+    $("ssub").textContent="Stel je cyclus in. Je kunt dit altijd wijzigen.";
     setAuto(!!(has&&state.auto));
     $("autoRow").hidden=!(has&&state.starts.length>=2);
     $("dataRow").hidden=!has;
@@ -377,6 +363,7 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
 
   /* formulier */
   ["dur","cycle"].forEach(function(id){
+    $(id).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();this.blur()}});
     $(id).addEventListener("input",function(){this.value=this.value.replace(/\D/g,"")});
   });
   $("form").addEventListener("submit",function(e){
@@ -399,18 +386,6 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
   $("edit").addEventListener("click",openSetup);
 
   $("auto").addEventListener("click",function(){setAuto(!autoVal)});
-  $("export").addEventListener("click",function(){
-    $("xtext").value=JSON.stringify({menstruatieduur:state.dur,cyclusduur:state.cycle,gemiddelde_gebruiken:!!state.auto,startdata:state.starts},null,2);
-    $("copy").textContent="Kopieer";
-    $("scrim").hidden=false;$("xsheet").hidden=false;
-  });
-  $("xclose").addEventListener("click",closeSheets);
-  $("copy").addEventListener("click",function(){
-    var t=$("xtext"),btn=this;
-    function done(){btn.textContent="Gekopieerd"}
-    function fb(){t.focus();t.select();try{document.execCommand("copy");done()}catch(e){btn.textContent="Selecteer en kopieer zelf"}}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,fb)}else fb();
-  });
   $("wipe").addEventListener("click",function(){
     if(this.getAttribute("data-armed")!=="1"){this.setAttribute("data-armed","1");this.textContent="Bevestig";armT=setTimeout(disarm,4000);return}
     disarm();
