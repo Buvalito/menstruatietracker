@@ -19,7 +19,7 @@
 
 <style>
 :root{
-  --bg:#ffffff;--fg:#2b1d23;--muted:#7a626c;--plum:#9c3a5c;--line:#fbe8ee;
+  --bg:#ffffff;--fg:#2b1d23;--muted:#7a626c;--plum:#9c3a5c;--line:#f6e3ea;
   --rose:#ff3670;--rose-dark:#e01455;--blush:#fff0f4;--blush2:#ffdce6;--ovu:#7b61ff;
   --head:"Bricolage Grotesque","Inter",system-ui,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -29,7 +29,7 @@
 html{font-size:clamp(15px,4vw,17px);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.4 var(--body);-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
-main{max-width:30rem;margin:0 auto;padding:1rem 1rem 1.25rem;display:flex;flex-direction:column;
+main{max-width:30rem;margin:0 auto;padding:.75rem 1rem 0;display:flex;flex-direction:column;
   min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
   min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 section{flex:1;display:flex;flex-direction:column}
@@ -38,65 +38,92 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--ovu);outline-offset:2px}
 h1,h2{font-family:var(--head);font-weight:700;letter-spacing:-.01em;margin:0}
-h1{font-size:clamp(.95rem,4.3vw,1.4rem);text-transform:capitalize;line-height:1.1;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
-h2{font-size:clamp(1.5rem,7vw,2rem);line-height:1.1}
-#setup h2{margin-top:1.5rem}
+h1{font-size:clamp(1.05rem,5vw,1.4rem);text-transform:capitalize;line-height:1.1;white-space:nowrap;flex:none}
+h2{font-size:clamp(1.6rem,7.5vw,2.1rem);line-height:1.1}
 
-.head{display:flex;align-items:center;justify-content:space-between;gap:.25rem;margin:.25rem 0 1rem}
-#mbtn{display:inline-flex;align-items:center;gap:.2rem;max-width:100%;min-width:0;border:0;background:none;padding:.35rem .25rem .35rem 0;margin:0;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;border-radius:.75rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:1.5rem;padding:1rem}
+
+/* header */
+.head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.1rem 0 .9rem}
+#mbtn{display:inline-flex;align-items:center;gap:.25rem;border:0;background:none;padding:.4rem .6rem .4rem 0;margin:0;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;border-radius:.75rem}
 #mbtn span{white-space:nowrap}
 #mbtn svg{flex:none;color:var(--rose)}
 #mbtn:active{background:var(--blush)}
-.months{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:.25rem}
-.mo{border:0;background:var(--blush);border-radius:999px;min-height:3rem;font-weight:500;text-transform:capitalize;transition:background .15s}
-.mo:active{background:var(--blush2)}
-.mo:disabled{opacity:.3;cursor:default}
-.mo.t{box-shadow:inset 0 0 0 1.5px var(--plum);font-weight:700}
-.mo.s{background:var(--rose);color:#fff;font-weight:600}
-.nav{display:flex;gap:.3rem;flex:none}
-.nav button{background:var(--blush);border:0;border-radius:999px;height:2.4rem;padding:0 .75rem;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:clamp(.82rem,3.8vw,.95rem);white-space:nowrap;transition:background .15s}
-.nav button:active{background:var(--blush2)}
-.nav button.ic{width:2.4rem;padding:0;flex:none}
+.nav{display:flex;gap:.25rem;flex:none}
+.nav button{background:var(--blush);border:0;border-radius:999px;height:2.4rem;padding:0 .7rem;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:.82rem;white-space:nowrap;flex:none;transition:background .15s,transform .1s}
+.nav button:active{background:var(--blush2);transform:scale(.96)}
+.nav button.ic{width:2.4rem;padding:0}
 .nav button:disabled{opacity:.35;cursor:default}
+#today{color:var(--rose-dark)}
+@media (max-width:340px){.nav button.ic{width:2.1rem}.nav button{padding:0 .55rem}}
 
+/* status card */
+.hero{color:#fff;border-radius:1.25rem;padding:.8rem 1rem .85rem;margin-bottom:.75rem;background:linear-gradient(135deg,#ff4d83 0%,#ff2a68 55%,#e8185a 100%)}
+.hero .eb{display:block;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.hero .big{display:block;font-family:var(--head);font-weight:700;font-size:1.45rem;line-height:1.15;letter-spacing:-.01em;margin-top:.1rem}
+.hero .sb{display:block;font-size:.85rem;opacity:.92;line-height:1.3;margin-top:.1rem}
+.trk{position:relative;height:.3rem;border-radius:999px;background:rgba(255,255,255,.3);margin-top:.7rem}
+.trk .fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:#fff}
+.trk .ov{position:absolute;top:50%;width:.7rem;height:.7rem;margin:-.35rem 0 0 -.35rem;border-radius:50%;background:var(--ovu);border:2px solid #fff}
+
+/* calendar */
+.cal{padding:.75rem .75rem .9rem}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(2px,1vw,6px);user-select:none;-webkit-user-select:none}
-.dow{font-size:.8rem;color:var(--muted);text-align:center;padding:.25rem 0 .4rem;font-weight:500}
-.d{border:0;background:none;padding:0;color:inherit;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;border-radius:50%;font-size:1rem;font-variant-numeric:tabular-nums}
+.dow{font-size:.72rem;color:var(--muted);text-align:center;padding:.15rem 0 .45rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.d{border:0;background:none;padding:0;color:inherit;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;border-radius:50%;font-size:1rem;font-weight:500;font-variant-numeric:tabular-nums;transition:background .12s,transform .1s}
+.d:not(.out):active{transform:scale(.92)}
 .d.out{visibility:hidden;cursor:default}
 .d.f{border:1.5px dashed var(--rose)}
-.d.o::after{content:"";position:absolute;bottom:14%;width:.3rem;height:.3rem;border-radius:50%;background:var(--ovu)}
-.d.p{background:var(--rose);color:#fff;font-weight:600}
+.d.o::after{content:"";position:absolute;bottom:13%;width:.32rem;height:.32rem;border-radius:50%;background:var(--ovu)}
+.d.p{background:var(--rose);color:#fff;font-weight:600;box-shadow:none}
 .d.p.o::after{background:#fff}
-.d.t{font-weight:700;box-shadow:inset 0 0 0 1.5px var(--plum)}
-.d.p.t{box-shadow:inset 0 0 0 2px #fff}
-.d.s{background:var(--blush2)}
-.d.p.s{background:var(--rose-dark)}
+.d.t{font-weight:700;box-shadow:inset 0 0 0 2px var(--plum)}
+.d.p.t{box-shadow:inset 0 0 0 2.5px #fff,0 0 0 1.5px var(--rose)}
+.d.s{background:var(--plum);color:#fff;font-weight:700}
+.d.p.s{background:var(--rose-dark);box-shadow:inset 0 0 0 2.5px #fff,0 0 0 2px var(--rose-dark)}
 .d:disabled{opacity:.3;cursor:default}
 .d:focus,.d:focus-visible{outline:none}
-
-.legend{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:1rem 0 0;font-size:.8rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem 1.1rem;margin:.9rem 0 0;padding-top:.8rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:.4rem}
 .sw{width:.8rem;height:.8rem;border-radius:50%;display:inline-block}
-.sw.p{background:var(--rose)}.sw.f{border:1.5px dashed var(--rose)}.sw.o{width:.4rem;height:.4rem;background:var(--ovu)}
+.sw.p{background:var(--rose)}.sw.f{border:1.5px dashed var(--rose)}.sw.o{width:.45rem;height:.45rem;background:var(--ovu)}
 
-.info{margin:1.1rem 0 0;padding-top:1rem;border-top:1px solid var(--line);display:grid;gap:.35rem;font-size:.95rem}
-.info div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.1rem .75rem}
+/* info */
+.info{margin-top:.9rem;margin-bottom:1rem;padding:.35rem 1rem}
+.info div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.1rem .75rem;padding:.7rem 0;font-size:.95rem}
+.info div+div{border-top:1px solid var(--line)}
 .info .l{color:var(--muted)}
-.info .v{text-align:right;font-weight:500}
-.info em{font-style:normal;color:var(--muted);margin-left:.5rem;font-size:.88rem;font-weight:400}
+.info .v{text-align:right;font-weight:600}
+.info em{font-style:normal;color:var(--muted);margin-left:.5rem;font-size:.86rem;font-weight:400}
 
-.actions{display:flex;gap:.6rem;margin-top:auto;padding-top:1.25rem}
-.btn{flex:1;min-height:3.25rem;padding:0 .75rem;border-radius:999px;border:0;background:var(--blush);font-weight:600;font-size:clamp(.85rem,3.9vw,1rem);white-space:nowrap;transition:background .15s}
-.btn:active{background:var(--blush2)}
-.btn.main{background:var(--rose);color:#fff}
+/* bottom bar */
+.bar{position:sticky;bottom:0;z-index:5;margin:auto -1rem 0;padding:.8rem 1rem .7rem;background:#fff;border-top:1px solid var(--line)}
+#hint{margin:0 0 .6rem;text-align:center;color:var(--muted);font-size:.88rem;min-height:1.3em}
+.actions{display:flex;gap:.6rem}
+.btn{flex:1;min-height:3.25rem;padding:0 .75rem;border-radius:999px;border:0;background:var(--blush);font-weight:600;font-size:clamp(.88rem,3.9vw,1rem);white-space:nowrap;transition:background .15s,transform .1s}
+.btn:active{background:var(--blush2);transform:scale(.98)}
+.btn.main{background:var(--rose);color:#fff;box-shadow:0 8px 18px -10px rgba(255,54,112,.8)}
 .btn.main:active{background:var(--rose-dark)}
-.btn.main:disabled{background:#fde8ee;color:#a88793;cursor:default}
+.btn.main:disabled{background:#fde8ee;color:#a88793;box-shadow:none;cursor:default;transform:none}
 #started{flex:1.8}
-
-.sub{margin:.4rem 0 0;color:var(--muted)}
-#hint{margin:auto 0 0;padding-top:1rem;text-align:center;color:var(--muted);font-size:.88rem;min-height:3.1em}
 #app{touch-action:pan-y}
-#app .actions{margin-top:0;padding-top:.5rem}
+
+/* setup */
+.shead{margin-top:.75rem}
+.sub{margin:.45rem 0 0;color:var(--muted)}
+form{flex:1;display:flex;flex-direction:column;gap:.9rem;margin-top:1.25rem}
+.stack{display:grid;gap:1.25rem}
+.fld{display:grid;gap:.4rem;font-weight:600}
+.fld small{color:var(--muted);font-weight:400;font-size:.85rem;line-height:1.35}
+input,.field{width:100%;min-height:3.25rem;padding:0 1rem;border:1.5px solid var(--line);border-radius:1rem;background:#fff;font-size:max(16px,1rem);font-weight:500;-webkit-appearance:none;appearance:none;transition:border-color .15s}
+input::placeholder{color:#b49aa5;font-weight:400}
+input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
+.inp{position:relative}
+.inp input{padding-right:4.25rem}
+.inp span{position:absolute;right:1rem;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:400;pointer-events:none}
+.field{display:flex;align-items:center;justify-content:space-between;text-align:left;background:#fff}
+.field .ph{color:#b49aa5;font-weight:400}
+.field svg{color:var(--rose);flex:none}
 .row{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .row .t{font-weight:600}
 .row small{display:block;color:var(--muted);font-size:.85rem;font-weight:400;line-height:1.35}
@@ -104,64 +131,70 @@ h2{font-size:clamp(1.5rem,7vw,2rem);line-height:1.1}
 .switch::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.35rem;height:1.35rem;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
 .switch[aria-checked="true"]{background:var(--rose)}
 .switch[aria-checked="true"]::after{transform:translateX(1.25rem)}
-.data{display:flex;gap:.6rem}
-.data .btn{min-height:2.75rem;font-size:clamp(.82rem,3.6vw,.95rem)}
+.data{display:flex}
+.data .btn{min-height:2.75rem;font-size:clamp(.82rem,3.6vw,.95rem);background:#fff;border:1.5px solid var(--line)}
 #wipe{color:var(--rose-dark)}
-#wipe[data-armed="1"]{background:var(--rose);color:#fff}
-form{flex:1;display:flex;flex-direction:column;gap:1.15rem;margin-top:1.25rem}
-.f{display:grid;gap:.45rem;font-weight:600}
-.f small{color:var(--muted);font-weight:400;font-size:.85rem;line-height:1.35}
-input,.field{width:100%;min-height:3.25rem;padding:0 1rem;border:1.5px solid var(--line);border-radius:1rem;background:#fff;font-size:max(16px,1rem);font-weight:500;-webkit-appearance:none;appearance:none}
-input::placeholder{color:#b49aa5;font-weight:400}
-input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
-.field{display:flex;align-items:center;justify-content:space-between;text-align:left}
-.field .ph{color:#b49aa5;font-weight:400}
-.field svg{color:var(--muted);flex:none}
-.err{color:var(--rose-dark);min-height:1.2em;margin:0;font-size:.9rem}
+#wipe[data-armed="1"]{background:var(--rose);color:#fff;border-color:var(--rose)}
+.err{color:var(--rose-dark);min-height:1.2em;margin:0;font-size:.9rem;text-align:center}
+form .bar{padding-top:.5rem}
 
+/* sheets */
 #scrim{position:fixed;inset:0;background:rgba(43,29,35,.38);z-index:20}
-.sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:30rem;background:#fff;border-radius:1.5rem 1.5rem 0 0;
-  padding:1rem 1rem calc(1.25rem + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(43,29,35,.16);z-index:21}
+.sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:30rem;background:#fff;border-radius:1.75rem 1.75rem 0 0;
+  padding:1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom,0px));touch-action:pan-y;box-shadow:0 -10px 40px rgba(43,29,35,.16);z-index:21}
 .sheet:not([hidden]){animation:up .22s ease-out}
 .pk .d.s{background:var(--rose);color:#fff;font-weight:600}
-#days.sl{animation:inr .2s ease-out}
-#days.sr{animation:inl .2s ease-out}
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:.25rem}
+.mo{border:0;background:var(--blush);border-radius:999px;min-height:3rem;font-weight:500;text-transform:capitalize;transition:background .15s}
+.mo:active{background:var(--blush2)}
+.mo:disabled{opacity:.3;cursor:default}
+.mo.t{box-shadow:inset 0 0 0 1.5px var(--plum);font-weight:700}
+.mo.s{background:var(--rose);color:#fff;font-weight:600}
+
+.sl{animation:inr .2s ease-out}
+.sr{animation:inl .2s ease-out}
 @keyframes inr{from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}
 @keyframes inl{from{transform:translateX(-28px);opacity:0}to{transform:none;opacity:1}}
 @keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.sheet:not([hidden]),#days.sl,#days.sr{animation:none}}
+@media (prefers-reduced-motion:reduce){.sheet:not([hidden]),.sl,.sr{animation:none}.btn,.d,.nav button{transition:none}}
 </style>
 </head>
 <body>
 <main>
   <section id="setup" hidden>
-    <h2 id="stitle">Mijn cyclus</h2>
-    <p class="sub" id="ssub">Stel je cyclus in. Je kunt dit op elk moment wijzigen.</p>
+    <header class="shead">
+      <h2 id="stitle">Mijn cyclus</h2>
+      <p class="sub" id="ssub">Stel je cyclus in. Je kunt dit op elk moment wijzigen.</p>
+    </header>
     <form id="form" novalidate>
-      <label class="f">Hoeveel dagen duurt je menstruatie?
-        <input id="dur" enterkeyhint="done" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="bijv. 5">
-      </label>
-      <div class="f">Wanneer begon je laatste menstruatie?
-        <button type="button" class="field" id="last" aria-haspopup="dialog">
-          <span id="lastTxt" class="ph">Kies een datum</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-        </button>
+      <div class="card stack">
+        <label class="fld">Hoeveel dagen duurt je menstruatie?
+          <span class="inp"><input id="dur" enterkeyhint="done" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="bijv. 5"><span>dagen</span></span>
+        </label>
+        <div class="fld">Wanneer begon je laatste menstruatie?
+          <button type="button" class="field" id="last" aria-haspopup="dialog">
+            <span id="lastTxt" class="ph">Kies een datum</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          </button>
+        </div>
+        <label class="fld">Hoeveel dagen duurt je cyclus?
+          <small>Van de eerste dag van de ene menstruatie tot de eerste dag van de volgende.</small>
+          <span class="inp"><input id="cycle" enterkeyhint="done" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="bijv. 28"><span>dagen</span></span>
+        </label>
       </div>
-      <label class="f">Hoeveel dagen duurt je cyclus?
-        <small>Van de eerste dag van de ene menstruatie tot de eerste dag van de volgende.</small>
-        <input id="cycle" enterkeyhint="done" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="bijv. 28">
-      </label>
-      <div class="row" id="autoRow" hidden>
+      <div class="card row" id="autoRow" hidden>
         <div><div class="t">Gemiddelde gebruiken</div><small>Bereken je cyclus uit je gemarkeerde menstruaties.</small></div>
         <button type="button" class="switch" id="auto" role="switch" aria-checked="false" aria-label="Gemiddelde cyclus gebruiken"></button>
       </div>
       <div class="data" id="dataRow" hidden>
         <button type="button" class="btn" id="wipe">Wis mijn cyclus</button>
       </div>
-      <p class="err" id="err" role="alert"></p>
-      <div class="actions">
-        <button type="button" class="btn" id="cancel" hidden>Annuleren</button>
-        <button type="submit" class="btn main">Opslaan</button>
+      <div class="bar">
+        <p class="err" id="err" role="alert"></p>
+        <div class="actions">
+          <button type="button" class="btn" id="cancel" hidden>Annuleren</button>
+          <button type="submit" class="btn main">Opslaan</button>
+        </div>
       </div>
     </form>
   </section>
@@ -171,22 +204,27 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
       <h1><button type="button" id="mbtn" aria-haspopup="dialog" aria-label="Kies maand en jaar"><span id="title"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h1>
       <div class="nav">
         <button id="prev" class="ic" aria-label="Vorige maand"></button>
-        <button id="today">Vandaag</button>
+        <button id="today" hidden>Vandaag</button>
         <button id="next" class="ic" aria-label="Volgende maand"></button>
       </div>
     </div>
-    <div class="grid" id="dows"></div>
-    <div class="grid" id="days"></div>
-    <p class="legend">
-      <span><i class="sw p"></i>Menstruatie</span>
-      <span><i class="sw f"></i>Verwacht</span>
-      <span><i class="sw o"></i>Ovulatie</span>
-    </p>
-    <div class="info" id="info"></div>
-    <p id="hint" aria-live="polite"></p>
-    <div class="actions">
-      <button class="btn main" id="started" disabled>Markeer menstruatie</button>
-      <button class="btn" id="edit">Mijn cyclus</button>
+    <div class="hero" id="hero" aria-live="polite"></div>
+    <div class="card cal">
+      <div class="grid" id="dows"></div>
+      <div class="grid" id="days"></div>
+      <p class="legend">
+        <span><i class="sw p"></i>Menstruatie</span>
+        <span><i class="sw f"></i>Verwacht</span>
+        <span><i class="sw o"></i>Ovulatie</span>
+      </p>
+    </div>
+    <div class="card info" id="info"></div>
+    <div class="bar">
+      <p id="hint" aria-live="polite"></p>
+      <div class="actions">
+        <button class="btn main" id="started" disabled>Markeer menstruatie</button>
+        <button class="btn" id="edit">Mijn cyclus</button>
+      </div>
     </div>
   </section>
 </main>
@@ -291,10 +329,32 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
     else h.textContent="Je menstruatie begint op "+fmt(d)+".";
   }
 
+  function renderHero(c,today){
+    var all=state.starts.slice().sort(),last=parse(all[all.length-1]),cy=cyc();
+    var cd=diff(last,today)+1,eb="",big="",sb="",nextP=null;
+    for(var a=0;a<c.predStarts.length;a++){if(diff(today,c.predStarts[a])>=0){nextP=c.predStarts[a];break}}
+    if(cd>=1&&cd<=state.dur){
+      eb="Menstruatie";big="Dag "+cd+" van "+state.dur;
+      sb=nextP?"Volgende menstruatie "+fmt(nextP):"";
+    }else if(cd>cy){
+      var late=cd-cy;
+      eb="Later dan verwacht";big=late===1?"1 dag":late+" dagen";
+      sb="Verwacht was "+fmt(add(last,cy));
+    }else if(nextP){
+      var n=diff(today,nextP);
+      eb="Volgende menstruatie";big=n===0?"Vandaag":n===1?"Morgen":"Over "+n+" dagen";
+      sb=fmt(nextP)+(cd>=1?" · cyclusdag "+cd+" van "+cy:"");
+    }
+    var pct=cd>=1?Math.min(cd/cy,1)*100:0,ov=Math.max(0,Math.min((cy-14)/cy,1))*100;
+    $("hero").innerHTML='<span class="eb">'+eb+'</span><strong class="big">'+big+'</strong><span class="sb">'+sb+'</span>';
+    return {cd:cd,cy:cy,overdue:cd>cy};
+  }
+
   function renderCal(){
-    var c=compute(),t=iso(now());
+    var c=compute(),t=iso(now()),today=now();
     $("title").textContent=MONTHS[view.getMonth()]+" "+view.getFullYear();
     $("next").disabled=view>=maxMonth();
+    $("today").hidden=view.getTime()===monthStart(today).getTime();
     var offset=(view.getDay()+6)%7;
     var n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
     var h="";
@@ -310,28 +370,26 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
     for(var j=offset+n;j<42;j++)h+='<div class="d out"></div>';
     $("days").innerHTML=h;
 
-    var today=now(),rows=[],inPeriod=null;
-    state.starts.forEach(function(s){
-      var dd=diff(parse(s),today);
-      if(dd>=0&&dd<state.dur)inPeriod=dd+1;
-    });
-    if(inPeriod)rows.push(["Nu","Dag "+inPeriod+" van menstruatie"]);
-    var nextP=null;
-    for(var a=0;a<c.predStarts.length;a++){if(diff(today,c.predStarts[a])>=0){nextP=c.predStarts[a];break}}
-    if(nextP)rows.push(["Volgende menstruatie",fmt(nextP),rel(diff(today,nextP))]);
+    var hs=renderHero(c,today),rows=[];
+    if(hs.cd>=1&&hs.cd<=state.dur){
+      for(var a=0;a<c.predStarts.length;a++){
+        if(diff(today,c.predStarts[a])>=0){rows.push(["Volgende menstruatie",fmt(c.predStarts[a]),rel(diff(today,c.predStarts[a]))]);break}
+      }
+    }
     var cands=[];
-    state.starts.forEach(function(s){cands.push(add(parse(s),cyc()-14))});
-    c.predStarts.forEach(function(s){cands.push(add(s,cyc()-14))});
+    state.starts.forEach(function(s){cands.push(add(parse(s),hs.cy-14))});
+    c.predStarts.forEach(function(s){cands.push(add(s,hs.cy-14))});
     cands.sort(function(x,y){return x-y});
     var nextO=null;
     for(var m=0;m<cands.length;m++){if(diff(today,cands[m])>=0){nextO=cands[m];break}}
     if(nextO)rows.push(["Verwachte ovulatie",fmt(nextO),rel(diff(today,nextO))]);
-    if(state.auto&&state.starts.length>=2)rows.push(["Gemiddelde cyclus",cyc()+" dagen"]);
+    rows.push(["Menstruatieduur",state.dur+" dagen"]);
+    rows.push([state.auto&&state.starts.length>=2?"Gemiddelde cyclus":"Cyclusduur",hs.cy+" dagen"]);
     $("info").innerHTML=rows.map(function(r){return '<div><span class="l">'+r[0]+'</span><span class="v">'+r[1]+(r[2]?'<em>'+r[2]+'</em>':'')+'</span></div>'}).join("");
     updateAction();
   }
 
-  function show(which){$("setup").hidden=which!=="setup";$("app").hidden=which!=="app"}
+  function show(which){$("setup").hidden=which!=="setup";$("app").hidden=which!=="app";window.scrollTo(0,0)}
 
   function setLast(v){
     lastVal=v;var t=$("lastTxt");
@@ -391,6 +449,22 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
     setLast(b.getAttribute("data-iso"));closePicker();
   });
 
+  function anim(el,n){el.classList.remove("sl","sr");void el.offsetWidth;el.classList.add(n>0?"sl":"sr")}
+  function swipe(el,cb){
+    var x=0,y=0,on=false;
+    el.addEventListener("touchstart",function(e){if(e.touches.length!==1){on=false;return}x=e.touches[0].clientX;y=e.touches[0].clientY;on=true},{passive:true});
+    el.addEventListener("touchend",function(e){
+      if(!on)return;on=false;
+      var t=e.changedTouches[0],dx=t.clientX-x,dy=t.clientY-y;
+      if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;
+      cb(dx<0?1:-1);
+    },{passive:true});
+  }
+  swipe($("sheet"),function(n){
+    if(n>0&&pv>=monthStart(now()))return;
+    pv=new Date(pv.getFullYear(),pv.getMonth()+n,1,12);renderPicker();anim($("pdays"),n);
+  });
+
   /* maandkiezer */
   function maxMonth(){var n=now();return new Date(n.getFullYear(),n.getMonth()+24,1,12)}
   function yearBounds(){
@@ -416,6 +490,11 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
     mv=view.getFullYear();renderMonths();
     $("scrim").hidden=false;$("msheet").hidden=false;
   }
+  swipe($("msheet"),function(n){
+    var b=yearBounds(),nv=mv+n;
+    if(nv<b[0]||nv>b[1])return;
+    mv=nv;renderMonths();anim($("mgrid"),n);
+  });
   $("mbtn").addEventListener("click",openMonths);
   $("myprev").addEventListener("click",function(){mv--;renderMonths()});
   $("mynext").addEventListener("click",function(){mv++;renderMonths()});
@@ -429,14 +508,14 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
   /* formulier */
   ["dur","cycle"].forEach(function(id){
     $(id).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();this.blur()}});
-    $(id).addEventListener("input",function(){this.value=this.value.replace(/\D/g,"")});
+    $(id).addEventListener("input",function(){this.value=this.value.replace(/\D/g,"");$("err").textContent=""});
   });
   $("form").addEventListener("submit",function(e){
     e.preventDefault();
     var dur=parseInt($("dur").value,10),cycle=parseInt($("cycle").value,10);
-    if(!(dur>=1&&dur<=14)){$("err").textContent="Vul een duur in tussen 1 en 14 dagen.";return}
+    if(!(dur>=1&&dur<=14)){$("err").textContent="Vul een duur in tussen 1 en 14 dagen.";$("dur").focus();return}
     if(!lastVal||parse(lastVal)>now()){$("err").textContent="Kies de datum waarop je laatste menstruatie begon.";return}
-    if(!(cycle>=15&&cycle<=60)){$("err").textContent="Vul een cyclus in tussen 15 en 60 dagen.";return}
+    if(!(cycle>=15&&cycle<=60)){$("err").textContent="Vul een cyclus in tussen 15 en 60 dagen.";$("cycle").focus();return}
     var starts=state?state.starts.slice():[];
     var prevLast=starts.length?starts[starts.length-1]:null;
     if(prevLast&&prevLast!==lastVal)starts=starts.filter(function(s){return s!==prevLast});
@@ -452,7 +531,7 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
 
   $("auto").addEventListener("click",function(){setAuto(!autoVal)});
   $("wipe").addEventListener("click",function(){
-    if(this.getAttribute("data-armed")!=="1"){this.setAttribute("data-armed","1");this.textContent="Bevestig";armT=setTimeout(disarm,4000);return}
+    if(this.getAttribute("data-armed")!=="1"){this.setAttribute("data-armed","1");this.textContent="Tik nogmaals om te bevestigen";armT=setTimeout(disarm,4000);return}
     disarm();
     try{localStorage.removeItem(KEY)}catch(e){}
     state=null;sel=null;view=monthStart(now());openSetup();
@@ -463,7 +542,7 @@ input:focus,.field:focus-visible{outline:none;border-color:var(--rose)}
     if(n>0&&view>=maxMonth())return;
     view=new Date(view.getFullYear(),view.getMonth()+n,1,12);
     renderCal();
-    var d=$("days");d.classList.remove("sl","sr");void d.offsetWidth;d.classList.add(n>0?"sl":"sr");
+    anim($("days"),n);
   }
   $("prev").addEventListener("click",function(){go(-1)});
   $("next").addEventListener("click",function(){go(1)});

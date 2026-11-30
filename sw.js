@@ -1,4 +1,4 @@
-const V = "cyclus-v1";
+const V = "cyclus-v2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
